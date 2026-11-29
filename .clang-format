@@ -1,0 +1,35 @@
+Language: Cpp
+BasedOnStyle: Google
+
+# Custom preferences
+AccessModifierOffset: -2
+AllowAllConstructorInitializersOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: true
+AllowShortEnumsOnASingleLine: false
+AlignEscapedNewlines: Left
+AllowShortFunctionsOnASingleLine: Inline
+BraceWrapping:
+  AfterFunction: true
+  SplitEmptyFunction: true
+  SplitEmptyRecord: true
+  SplitEmptyNamespace: true
+BinPackParameters: false
+ColumnLimit: 80
+DerivePointerAlignment: false
+FixNamespaceComments: true
+PointerAlignment: Left
+ReferenceAlignment: Left
+ReflowComments:  true
+ShortNamespaceLines: 0
+
+
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<asio'
+    Priority: 3
+  - Regex: '^<.*.h>'
+    Priority: 1
+  - Regex: '^<.*>'
+    Priority: 2
+  - Regex: '^".*"'
+    Priority: 4

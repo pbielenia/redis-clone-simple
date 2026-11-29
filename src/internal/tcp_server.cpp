@@ -1,0 +1,33 @@
+#include "internal/tcp_server.hpp"
+
+#include <asio/socket_base.hpp>
+#include <asio/use_awaitable.hpp>
+
+#include "internal/tcp_connection.hpp"
+
+namespace redis::internal {
+
+TcpServer::TcpServer(asio::io_context& io_context, ServerPort port)
+    : acceptor_{io_context} {
+  const auto endpoint = asio::ip::tcp::endpoint{asio::ip::tcp::v4(), port};
+  acceptor_.open(endpoint.protocol());
+  acceptor_.set_option(asio::socket_base::reuse_address(true));
+  acceptor_.bind(endpoint);
+  acceptor_.listen(asio::socket_base::max_listen_connections);
+}
+
+asio::awaitable<TcpConnection> TcpServer::accept() {
+  auto socket = co_await acceptor_.async_accept(asio::use_awaitable);
+  co_return TcpConnection{std::move(socket)};
+}
+
+void TcpServer::close() {
+  std::error_code error_code;
+  acceptor_.close(error_code);
+}
+
+bool TcpServer::isOpen() const noexcept {
+  return acceptor_.is_open();
+}
+
+}  // namespace redis::internal

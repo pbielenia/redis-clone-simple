@@ -1,0 +1,34 @@
+find_package(asio CONFIG REQUIRED)
+
+add_library(redis-lib
+    "internal/command_handler.cpp"
+    "internal/database.cpp"
+    "internal/redis_server_impl.cpp"
+    "internal/redis_session.cpp"
+    "internal/resp_parser.cpp"
+    "internal/tcp_connection.cpp"
+    "internal/tcp_server.cpp"
+    "server.cpp"
+)
+
+target_include_directories(redis-lib
+    PUBLIC
+        ${PROJECT_SOURCE_DIR}/include
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_compile_features(redis-lib
+    PUBLIC
+        cxx_std_23
+)
+
+target_compile_definitions(redis-lib
+    PRIVATE
+        ASIO_NO_DEPRECATED
+)
+
+target_link_libraries(redis-lib
+    PRIVATE
+        asio::asio
+)
